@@ -1,0 +1,20 @@
+# 실제 환경변수 파일
+.env
+*.env
+
+# Python 가상환경
+.venv/
+venv/
+
+# Python 캐시
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE 설정
+.vscode/
+.idea/
+
+# OS 임시파일
+.DS_Store
+Thumbs.db
