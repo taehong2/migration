@@ -3,6 +3,12 @@ import oracledb
 import re
 import sys
 import unicodedata
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
 oracledb.defaults.fetch_lobs = True
 
 # 변수
@@ -17,11 +23,11 @@ try:
     # 1. MySQL 연결
     try:
         mysql_conn = mysql.connector.connect(   #생성자를 통한 객체 정의
-            host="10.20.30.40",  
-            port=0000,   
-            user="MYSQL_USER",
-            password="MYSQL_PASSWORD",
-            database='MYSQL_DB'
+            host=os.getenv("MYSQL_HOST"),  
+            port=int(os.getenv("MYSQL_PORT", "3306")),   
+            user=os.getenv("MYSQL_USER"),
+            password= os.getenv("MYSQL_PASSWORD"),
+            database=os.getenv("MYSQL_DATABASE")
         
         )
         mysql_cursor = mysql_conn.cursor() # 객체를 커서로 초기화
@@ -33,10 +39,10 @@ try:
     # 2. Oracle 연결
     try:
         oracledb.init_oracle_client(lib_dir=r"C:\instantclient_19_26") # oracle instantclient 위치 지정 필요
-        dsn = oracledb.makedsn("10.20.30.40", 0000, sid="ORACLE_SID")
+        dsn = oracledb.makedsn(os.getenv("ORACLE_HOST"), int(os.getenv("ORACLE_PORT", "1521")), sid=os.getenv("ORACLE_SID"))
         oracle_conn = oracledb.connect(
-            user='ORACLE_USER',
-            password='ORACLE_PASSWORD',
+            user=os.getenv("ORACLE_USER"),
+            password=os.getenv("ORACLE_PASSWORD"),
             dsn=dsn
         )
         oracle_cursor = oracle_conn.cursor()
